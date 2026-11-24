@@ -36,7 +36,7 @@ def count_iter(a, b, c):
 def make_sparse_y(b, k=500):
     ys = set()
     for i in range(k):
-        ys.add((i * b) // k)
+        ys.add((i * (b - 1)) // (k - 1))
     return sorted(ys)
 
 
@@ -226,7 +226,7 @@ def main():
 
     # кэшируем N для b<=51, чтобы не гонять лишний раз
     cache = {}
-    for b in range(2, 51):
+    for b in range(2, 52):
         for a in range(b):
             cnts = [0] * b
             cur = 1 % b
@@ -301,7 +301,7 @@ def main():
 
     sp_kappa = []
     for b in [10**6, 10**9, 10**12]:
-        for a, c in [(2, 1), (1, 1)]:
+        for a, c in [(2, 1), (1, 1), (0, 1)]:
             kv, info = calc_kappa((a, b, c), count_sp_fastpow)
             sp_kappa.append({"p": (a, b, c), "N_sp": count_sp_fastpow(a, b, c), "kappa": kv, "worst": info})
     out["sp_kappa"] = sp_kappa
