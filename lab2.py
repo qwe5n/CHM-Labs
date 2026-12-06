@@ -266,7 +266,8 @@ def brent_method(f, a, b, eps_x=1e-4, max_iter=500):
             if abs(p) < abs(0.5 * q * e_old) and p > q * (a - x) and p < q * (b - x):
                 d = p / q
                 u = x + d
-                pass
+                if (u - a) < tol2 or (b - u) < tol2:
+                    d = tol1 if x < m else -tol1
                 steps.append("parabolic")
                 took_parab = True
 
@@ -373,7 +374,7 @@ def main():
     for name, fn, xs_star, f_star in [("f0(x)=1", lambda x: 1.0, (-2.0, 2.0), 1.0), ("(x-2)^2", lambda x: (x - 2.0) ** 2, (2.0, 2.0), 0.0)]:
         for mname, mfn in methods:
             r = mfn(fn, -2.0, 2.0, eps_x=1e-4)
-            ex, ef = get_err(r, xs_star, f_star, f_sc)
+            ex, ef = get_err(r, xs_star, f_star, fn)
             extra.append({"func": name, "method": mname, "nf": r["nf"], "len": r["len"], "x_hat": r["x_hat"], "Ex": ex, "Ef": ef, "reason": r["reason"]})
     out["task4_extra"] = extra
 
@@ -392,7 +393,7 @@ def main():
         for N in [10, 20, 40]:
             for mname, mfn in methods:
                 r = mfn(fn, -2.0, 2.0, budget=N)
-                ex, ef = get_err(r, xs_star, f_star, f_sc)
+                ex, ef = get_err(r, xs_star, f_star, fn)
                 t4_bud.append({"func": fname, "budget": N, "method": mname, "nf": r["nf"], "len": r["len"], "x_hat": r["x_hat"], "Ex": ex, "Ef": ef, "reason": r["reason"]})
     out["task4_budget"] = t4_bud
 
@@ -471,7 +472,7 @@ def main():
             for B in [0.0, 1e16]:
                 f_sc = lambda x, _fn=fn, _A=A, _B=B: _A * _fn(x) + _B
                 r = golden_section(f_sc, -2.0, 2.0, eps_x=1e-6)
-                ex, ef = get_err(r, xs_star, f_star, f_sc)
+                ex, ef = get_err(r, xs_star, f_star, fn)
                 t6.append({"func": fname, "A": A, "B": B, "nf": r["nf"], "len": r["len"], "x_hat": r["x_hat"], "Ex": ex, "Ef_orig": ef})
     out["task6"] = t6
 
