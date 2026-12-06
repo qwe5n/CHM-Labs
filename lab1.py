@@ -213,6 +213,8 @@ def main():
         for c in range(7):
             if count_iter(a, 7, c) == 0:
                 for label, p2 in get_neighbors(a, 7, c):
+                    if max(abs(p2[0] - a), abs(p2[1] - 7), abs(p2[2] - c)) > 1:
+                        continue
                     n2 = count_iter(*p2)
                     if n2 > 0:
                         s = calc_s((a, 7, c), p2, 0, n2)
